@@ -31,23 +31,71 @@ A compact, battery-efficient, and accurate Wi-Fi weather sensor designed for **H
 
 ---
 
+## ⚙️ Home Assistant MQTT Setup (Prerequisites)
+
+If you already have Mosquitto Broker and an MQTT user configured in Home Assistant, skip to [Quick Start](#-quick-start).
+
+### 1. Install Mosquitto Broker
+1. In Home Assistant, go to **Settings → Add-ons → Add-on Store**.
+2. Search for **Mosquitto broker**, click **Install**, enable **Start on boot** and **Watchdog**, then click **Start**.
+
+### 2. Create an MQTT User for Devices
+1. Go to **Settings → People → Users** *(if the button is hidden, enable "Advanced Mode" in your user profile)*.
+2. Click **Add User**:
+   - **Username:** e.g. `mqtt_user`
+   - **Password:** choose a secure password
+   - Keep **Can only log in from local network** enabled and **Administrator** disabled.
+3. Click **Create**.
+
+### 3. Enable the MQTT Integration
+1. Go to **Settings → Devices & Services**.
+2. If Home Assistant auto-detected Mosquitto, click **Configure** on the MQTT card and submit default settings.
+3. If not detected automatically, click **Add Integration** → search for **MQTT** → select **MQTT** and submit.
+
+### 4. Find your Home Assistant IP
+1. Go to **Settings → System → Network**.
+2. Note your local **IPv4 Address** (e.g. `192.168.0.4`).
+
+---
+
 ## 🚀 Quick Start
 
-### 1. Build and Flash
-1. Open this project in **VS Code** with the **PlatformIO** extension installed.
-2. Select the `esp32-c3-supermini` environment (or match your board).
+### 1. Flash the Firmware
+
+#### Option A: Easy Browser Flashing (No programming tools needed)
+1. Download **`esp32c3-meteo-v2.1.0-factory-web-install.bin`** from the [Releases](https://github.com/batatudev/esp32c3-bme280-homeassistant/releases) section.
+2. Connect your ESP32-C3 via USB-C to your PC and open [web.esphome.io](https://web.esphome.io) in **Chrome** or **Edge**.
+3. Click **Connect**, select your board's serial COM port.
+4. Click **Install**, choose the downloaded factory `.bin` file, and flash it!
+
+#### Option B: Build with PlatformIO (For developers)
+1. Open this repository in **VS Code** with the **PlatformIO** extension installed.
+2. Select the `esp32-c3-supermini` environment in the bottom status bar.
 3. Connect your board via USB-C and click **Upload**.
 
+---
+
 ### 2. First Boot Configuration
-1. On first start, the ESP32 broadcasts a Wi-Fi network named **`Meteo-Setup`**.
-2. Connect to it with your phone or laptop (Captive Portal pops up, or browse to `192.168.4.1`).
-3. Select your home 2.4 GHz Wi-Fi, enter the password, your Home Assistant IP (MQTT Broker), credentials, and your altitude in meters (for accurate sea-level pressure calculation).
-4. Click **Save**. The device will connect to your network, send MQTT Auto-Discovery to Home Assistant, and enter Deep Sleep.
+1. After flashing, the ESP32 broadcasts a Wi-Fi network named **`Meteo-Setup`**.
+2. Connect to it using your phone or laptop (Captive Portal opens automatically, or browse to `http://192.168.4.1`).
+3. Fill in the configuration:
+   - **Wi-Fi:** Select your 2.4 GHz home Wi-Fi and enter the password.
+   - **MQTT Broker:** Your Home Assistant IP (e.g. `192.168.0.4`).
+   - **MQTT Port:** `1883`.
+   - **MQTT Username & Password:** The `mqtt_user` credentials created earlier.
+   - **Device Name:** Name displayed in Home Assistant (e.g. `Living Room Meteo`).
+   - **Altitude [m]:** Your local altitude in meters (for accurate sea-level barometric pressure).
+4. Click **Save**.
+5. The device connects to your Wi-Fi, registers all entities in Home Assistant via MQTT Auto-Discovery, and enters Deep Sleep!
+
+---
 
 ### 3. Entering Service Mode (Web UI / OTA)
+By default, the device stays in Deep Sleep to prevent self-heating. When you need to calibrate settings, view logs, or perform wireless updates:
+
 - **From Home Assistant:** Turn on the **Service Mode (Web/OTA)** switch. The device will stay awake on its next wake-up.
-- **From Hardware:** Press `RST`, and while the blue LED turns on for 1.5s, press the `BOOT` button.
-- Browse to `http://<device_ip>` or `http://meteo-xxxxxx.local` to view live readings, calibrate offset, or flash updates via `/update`.
+- **From Hardware:** Press `RST`, and while the blue LED is lit for 1.5s, press the `BOOT` button.
+- Open `http://<device_ip>` or `http://meteo-xxxxxx.local` in your browser to view the real-time Web UI, adjust temperature offset, switch language (EN/PL), or upload new firmware via `/update`.
 
 ---
 
