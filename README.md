@@ -2,7 +2,7 @@
 
 A compact, battery-efficient, and accurate Wi-Fi weather sensor designed for **Home Assistant**. Built with **ESP32-C3** and **Bosch BME280**, featuring zero-configuration **MQTT Auto-Discovery**, cold-reading **Deep Sleep** (eliminating self-heating), and an on-demand Service Mode with a Web UI and OTA updates.
 
-> 🖨️ **3D Printed Enclosure:** Download the custom-designed 3D printable case on [MakerWorld](TUTAJ_WKLEJ_LINK_DO_MAKERWORLD).
+> 🖨️ **3D Printed Enclosure:** Download the custom-designed 3D printable case on [MakerWorld](https://makerworld.com/pl/models/3745771-parametric-esp32-c3-supermini-bme280-bmp280-case#profileId-4309227).
 
 ---
 
